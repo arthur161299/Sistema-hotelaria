@@ -1,38 +1,76 @@
-# Variaveis de ambiente
+# ==============================
+# REACT / NODE.JS
+# ==============================
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+.npm/
+
+# ==============================
+# JAVA / SPRING BOOT / MAVEN
+# ==============================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Preservar Maven Wrapper
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# ==============================
+# VARIÁVEIS DE AMBIENTE
+# ==============================
 .env
 .env.*
 !.env.example
 
-# Credenciais
+# ==============================
+# BANCO DE DADOS E CREDENCIAIS
+# ==============================
 application-local.properties
+application-local.yml
+application-local.yaml
 application-secret.properties
+application-secret.yml
+application-secret.yaml
 secrets/
 *.pem
 *.key
 *.p12
 *.jks
 
-# Java e Maven
-target/
-*.class
-
-# IDEs
-.vscode/
-.idea/
-
-# Logs
-*.log
-logs/
-
-# Banco local
+# ==============================
+# BANCO DE DADOS H2
+# ==============================
 *.db
 *.mv.db
 *.trace.db
 
-# Frontend futuro
-node_modules/
-dist/
+# ==============================
+# LOGS
+# ==============================
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Sistema operacional
+# ==============================
+# EDITORES E IDEs
+# ==============================
+.vscode/
+.idea/
+.settings/
+.classpath
+.project
+*.iml
+
+# ==============================
+# SISTEMA OPERACIONAL
+# ==============================
 .DS_Store
 Thumbs.db
+Desktop.ini
