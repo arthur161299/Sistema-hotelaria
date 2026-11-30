@@ -1,3 +1,4 @@
+
 package com.example.hotelaria.controller;
 
 import java.util.List;
@@ -12,7 +13,7 @@ import com.example.hotelaria.service.HospedeService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/hospedes")
+@RequestMapping("/hospedes")
 public class HospedeController {
 
     private final HospedeService hospedeService;
@@ -37,12 +38,18 @@ public class HospedeController {
     }
 
     @PostMapping
-    public ResponseEntity<HospedeDTO> cadastrar(@Valid @RequestBody HospedeDTO dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(hospedeService.cadastrar(dto));
+    public ResponseEntity<HospedeDTO> cadastrar(
+            @Valid @RequestBody HospedeDTO dto) {
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(hospedeService.cadastrar(dto));
     }
 
     @PutMapping("/{id}")
-    public HospedeDTO atualizar(@PathVariable Long id, @Valid @RequestBody HospedeDTO dto) {
+    public HospedeDTO atualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody HospedeDTO dto) {
+
         return hospedeService.atualizar(id, dto);
     }
 
