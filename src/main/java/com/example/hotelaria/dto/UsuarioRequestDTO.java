@@ -1,21 +1,21 @@
 package com.example.hotelaria.dto;
 
 import com.example.hotelaria.model.Perfil;
-import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-/**
- * DTO utilizado para cadastro, atualização e exibição de usuários sem expor a senha.
- */
-@Data
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class UsuarioDTO {
+public class UsuarioRequestDTO {
 
     private Long id;
 
@@ -26,7 +26,6 @@ public class UsuarioDTO {
     @Email(message = "E-mail inválido")
     private String email;
 
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String senha;
 
     @NotNull(message = "Perfil é obrigatório")

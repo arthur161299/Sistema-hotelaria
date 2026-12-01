@@ -1,10 +1,10 @@
-package com.example.hotelaria.security;
 
+package com.example.hotelaria.security;
+import jakarta.servlet.DispatcherType;
 import com.example.hotelaria.repository.UsuarioRepository;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import org.springframework.http.HttpMethod;
 
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -74,17 +74,25 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(auth -> auth
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                // Permitir requisicoes preflight
+                .requestMatchers(
+                    HttpMethod.OPTIONS, "/**"
+                ).permitAll()
 
                 // Permitir login
                 .requestMatchers(
                     HttpMethod.POST,
-                    "/auth/login"
+                    "/auth/login",
+                    "/api/auth/login"
                 ).permitAll()
 
                 // Gerenciamento de usuarios
                 .requestMatchers(
                     "/usuarios",
-                    "/usuarios/**"
+                    "/usuarios/**",
+                    "/api/usuarios",
+                    "/api/usuarios/**"
                 ).hasRole("ADMIN")
 
                 // Consultar quartos e servicos
@@ -92,33 +100,49 @@ public class SecurityConfig {
                     HttpMethod.GET,
                     "/quartos",
                     "/quartos/**",
+                    "/api/quartos",
+                    "/api/quartos/**",
                     "/servicos",
-                    "/servicos/**"
+                    "/servicos/**",
+                    "/api/servicos",
+                    "/api/servicos/**"
                 ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
                 // Gerenciar quartos e servicos
                 .requestMatchers(
                     "/quartos",
                     "/quartos/**",
+                    "/api/quartos",
+                    "/api/quartos/**",
                     "/servicos",
-                    "/servicos/**"
+                    "/servicos/**",
+                    "/api/servicos",
+                    "/api/servicos/**"
                 ).hasRole("ADMIN")
 
                 // Operacoes de hospedagem
                 .requestMatchers(
                     "/hospedes",
                     "/hospedes/**",
+                    "/api/hospedes",
+                    "/api/hospedes/**",
                     "/reservas",
                     "/reservas/**",
+                    "/api/reservas",
+                    "/api/reservas/**",
                     "/pagamentos",
-                    "/pagamentos/**"
+                    "/pagamentos/**",
+                    "/api/pagamentos",
+                    "/api/pagamentos/**"
                 ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
                 // Dashboard
                 .requestMatchers(
                     HttpMethod.GET,
                     "/dashboard",
-                    "/dashboard/**"
+                    "/dashboard/**",
+                    "/api/dashboard",
+                    "/api/dashboard/**"
                 ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
                 // Bloquear rotas nao configuradas
@@ -134,48 +158,53 @@ public class SecurityConfig {
     }
 
     @Bean
-public CorsConfigurationSource corsConfigurationSource() {
+    public CorsConfigurationSource corsConfigurationSource() {
 
-    CorsConfiguration configuration =
-            new CorsConfiguration();
+        CorsConfiguration configuration =
+                new CorsConfiguration();
 
-    configuration.setAllowedOriginPatterns(
-    List.of(
-        "http://localhost:5173",
-        "https://localhost:5173",
-        "http://127.0.0.1:5173",
-        "https://127.0.0.1:5173",
-        "https://*-5173.app.github.dev"
-    )
-);
+        // Permitir frontend em diferentes portas locais
+        configuration.setAllowedOriginPatterns(
+            List.of(
+                "http://localhost:[*]",
+                "https://localhost:[*]",
+                "http://127.0.0.1:[*]",
+                "https://127.0.0.1:[*]",
+                "https://*-5173.app.github.dev"
+            )
+        );
 
-    configuration.setAllowedMethods(
-        List.of(
-            "GET",
-            "POST",
-            "PUT",
-            "PATCH",
-            "DELETE",
-            "OPTIONS"
-        )
-    );
+        configuration.setAllowedMethods(
+            List.of(
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE",
+                "OPTIONS"
+            )
+        );
 
-    configuration.setAllowedHeaders(
-        List.of("*")
-    );
+        configuration.setAllowedHeaders(
+            List.of("*")
+        );
 
-    configuration.setAllowCredentials(false);
+        configuration.setExposedHeaders(
+            List.of("Authorization")
+        );
 
-    configuration.setMaxAge(3600L);
+        configuration.setAllowCredentials(false);
 
-    UrlBasedCorsConfigurationSource source =
-            new UrlBasedCorsConfigurationSource();
+        configuration.setMaxAge(3600L);
 
-    source.registerCorsConfiguration(
-            "/**",
-            configuration
-    );
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
 
-    return source;
-}
+        source.registerCorsConfiguration(
+                "/**",
+                configuration
+        );
+
+        return source;
+    }
 }
